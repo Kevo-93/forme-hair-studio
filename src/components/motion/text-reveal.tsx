@@ -30,6 +30,8 @@ export function TextReveal({ children, className }: TextRevealProps) {
               duration: DURATION.slow,
               stagger: 0.12,
               ease: GSAP_EASE,
+              // Maske danach entfernen, sonst schneidet sie Umlautpunkte an.
+              onComplete: () => self.revert(),
               scrollTrigger: {
                 trigger: ref.current,
                 start: "top 85%",
