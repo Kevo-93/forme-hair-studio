@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ---------- Design-Tokens ----------
+   Tailwind 4 erzeugt daraus Klassen: --color-ink wird zu bg-ink, text-ink usw. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #303030;
+  --color-mist: #f3f3f3;
+  --color-cut: #c62828;
+
+  --font-display: var(--font-bodoni);
+  --font-sans: var(--font-instrument);
+
+  /* clamp(Minimum, wächst mit dem Fenster, Maximum) */
+  --text-hero: clamp(3rem, 10.2vw, 11rem);
+  --text-hero--line-height: 0.94;
+  --text-hero--letter-spacing: -0.025em;
+  --text-title: clamp(2.25rem, 6vw, 6rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.02em;
+  --text-heading: clamp(1.625rem, 2.6vw, 2.5rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+  --spacing-section: clamp(5rem, 11vw, 11rem);
+  --spacing-header: 5rem;
+
+  /* Gleiche Kurve wie EASE in src/lib/motion.ts */
+  --ease-cut: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-cut);
+    color: var(--color-white);
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/* Bodoni hat eine optische Größe (6 bis 96). Automatisch würden die feinen
+   Linien bei großer Schrift haarfein. 13 hält sie auch auf Fotos lesbar. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 13;
+}
+
+/* Das Seitenraster: 4 Spalten mobil, 12 ab Tablet-Querformat. */
+@utility grid-editorial {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
+
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* "The Cut": Beim Hover schneidet eine schräge Fläche durch den Button. */
+@utility cut-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--cut-fill, var(--color-ink));
+    clip-path: polygon(0 0, 0 0, -2.5rem 100%, -2.5rem 100%);
+    transition: clip-path 500ms var(--ease-cut);
+  }
+
+  &:focus-visible::before {
+    clip-path: polygon(0 0, calc(100% + 2.5rem) 0, 100% 100%, -2.5rem 100%);
+  }
+
+  @media (hover: hover) {
+    &:hover::before {
+      clip-path: polygon(0 0, calc(100% + 2.5rem) 0, 100% 100%, -2.5rem 100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+/* Auftritt der Navigation. Reines CSS, läuft also schon vor dem JavaScript. */
+@utility animate-header-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: header-in 900ms var(--ease-cut) both;
+  }
+}
+
+@keyframes header-in {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
