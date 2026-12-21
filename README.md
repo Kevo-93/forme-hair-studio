@@ -8,6 +8,7 @@ Voraussetzung: Node.js 20.9 oder neuer.
 
 ```bash
 npm install
+npm run images
 npm run dev
 ```
 
@@ -16,6 +17,7 @@ Danach http://localhost:3000 öffnen. Alle Bausteine zeigt `/designsystem`.
 | Befehl | Zweck |
 |---|---|
 | `npm run dev` | Entwicklung mit automatischem Neuladen |
+| `npm run images` | Fotos von Pexels nach `public/images` laden |
 | `npm run check` | TypeScript, Linter und Build in einem Durchgang |
 | `npm run build` und `npm start` | Fertige Version bauen und starten |
 
@@ -30,6 +32,7 @@ Danach http://localhost:3000 öffnen. Alle Bausteine zeigt `/designsystem`.
 | `src/features` | Größere, in sich geschlossene Bereiche |
 | `src/content` | Texte und Daten, nach Sprache getrennt |
 | `src/lib` | Routen, Metadaten, Animationswerte |
+| `public/images` | Fotos. Quellen und Fotografen stehen in `src/content/images.json` |
 | `src/fonts` | Lokale Schriften samt Lizenz (OFL) |
 
 ## Regeln

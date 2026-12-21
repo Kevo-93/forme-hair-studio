@@ -13,11 +13,16 @@
   --font-sans: var(--font-instrument);
 
   /* clamp(Minimum, wächst mit dem Fenster, Maximum) */
-  --text-hero: clamp(3rem, 10.2vw, 11rem);
+  /* Folgt der Breite, auf niedrigen Bildschirmen auch der Höhe. */
+  --text-hero: clamp(
+    2.25rem,
+    max(min(12.3vw, 3rem), min(10.2vw, 17svh)),
+    11rem
+  );
   --text-hero--line-height: 0.94;
   --text-hero--letter-spacing: -0.025em;
   --text-title: clamp(2.25rem, 6vw, 6rem);
-  --text-title--line-height: 1;
+  --text-title--line-height: 1.06;
   --text-title--letter-spacing: -0.02em;
   --text-heading: clamp(1.625rem, 2.6vw, 2.5rem);
   --text-heading--line-height: 1.15;
@@ -139,5 +144,62 @@
   from {
     opacity: 0;
     translate: 0 -100%;
+  }
+}
+
+/* Hero: Zeile gleitet hinter einer Maske hoch, Foto zoomt langsam zurück.
+   Beides ist CSS, damit der erste Bildschirm nicht auf JavaScript wartet. */
+@utility animate-line-up {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: line-up 1300ms var(--ease-cut) both;
+  }
+}
+
+@utility animate-fade-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fade-in 900ms ease-out both;
+  }
+}
+
+@utility animate-slow-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slow-zoom 9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  }
+}
+
+@utility animate-scroll-hint {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: scroll-hint 2600ms var(--ease-cut) infinite;
+  }
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes scroll-hint {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  45%,
+  60% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(100% 0 0 0);
   }
 }
