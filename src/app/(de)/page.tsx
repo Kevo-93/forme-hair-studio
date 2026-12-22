@@ -1,5 +1,8 @@
+import { BeforeAfter } from "@/features/home/before-after";
 import { Hero } from "@/features/home/hero";
 import { Intro } from "@/features/home/intro";
+import { ServicesPreview } from "@/features/home/services-preview";
+import { WorkPreview } from "@/features/home/work-preview";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
@@ -15,6 +18,9 @@ export default function HomePage() {
     <>
       <Hero locale="de" />
       <Intro locale="de" />
+      <ServicesPreview locale="de" />
+      <BeforeAfter locale="de" />
+      <WorkPreview locale="de" />
     </>
   );
 }

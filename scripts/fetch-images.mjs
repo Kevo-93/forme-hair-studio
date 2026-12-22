@@ -1,20 +1,24 @@
 /**
- * Lädt alle Fotos aus src/content/images.json nach public/images.
+ * Lädt alle Fotos aus src/content/images.json nach public/images
+ * und erzeugt danach abgeleitete Bilder (z. B. das Vorher-Bild).
  * Aufruf: npm run images
  * Vorhandene Dateien bleiben unverändert.
  */
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { deriveNaturalBrown } from "./derive-before.mjs";
 
 const TARGET = new URL("../public/images/", import.meta.url);
 const MANIFEST = new URL("../src/content/images.json", import.meta.url);
 const MAX_EDGE = 2560;
 
-const images = Object.values(JSON.parse(await readFile(MANIFEST, "utf8")));
+const images = JSON.parse(await readFile(MANIFEST, "utf8"));
 await mkdir(TARGET, { recursive: true });
 
 let failed = 0;
 
-for (const { file, pexelsId, page } of images) {
+for (const { file, pexelsId, page } of Object.values(images)) {
+  if (!pexelsId) continue;
   const target = new URL(file, TARGET);
 
   if (await exists(target)) {
@@ -35,6 +39,25 @@ for (const { file, pexelsId, page } of images) {
     failed += 1;
     console.error(`FEHLER     ${file}: ${error.message}`);
     console.error(`           Bitte von Hand speichern: ${page}`);
+  }
+}
+
+for (const { file, derivedFrom } of Object.values(images)) {
+  if (!derivedFrom) continue;
+  const target = new URL(file, TARGET);
+  const source = new URL(images[derivedFrom].file, TARGET);
+
+  if (await exists(target)) {
+    console.log(`vorhanden  ${file}`);
+    continue;
+  }
+
+  try {
+    await deriveNaturalBrown(fileURLToPath(source), fileURLToPath(target));
+    console.log(`erzeugt    ${file}`);
+  } catch (error) {
+    failed += 1;
+    console.error(`FEHLER     ${file}: ${error.message}`);
   }
 }
 
