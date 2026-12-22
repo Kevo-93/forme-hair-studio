@@ -19,6 +19,12 @@ export const common = {
     menuLabel: "Menü",
     skipLink: "Zum Inhalt springen",
   },
+  cta: {
+    title: "Bereit für deinen nächsten Look?",
+    text: "Wähle Leistung, Stylist und Termin in wenigen Schritten. Unsicher, was zu dir passt? Der Stilfinder hilft.",
+    primary: "Termin buchen",
+    secondary: "Stilfinder ausprobieren",
+  },
   footer: {
     navLabel: "Seiten",
     legalLabel: "Rechtliches",

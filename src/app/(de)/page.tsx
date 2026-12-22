@@ -1,5 +1,5 @@
+import { BookingCta } from "@/components/sections/booking-cta";
 import { BeforeAfter } from "@/features/home/before-after";
-import { BookingCta } from "@/features/home/booking-cta";
 import { Hero } from "@/features/home/hero";
 import { Intro } from "@/features/home/intro";
 import { ServicesPreview } from "@/features/home/services-preview";

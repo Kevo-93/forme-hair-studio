@@ -54,12 +54,6 @@ export const home = {
     link: "Mehr über uns",
     demoNote: "Fiktive Personen, dargestellt von Models.",
   },
-  cta: {
-    title: "Bereit für deinen nächsten Look?",
-    text: "Wähle Leistung, Stylist und Termin in wenigen Schritten. Unsicher, was zu dir passt? Der Stilfinder hilft.",
-    primary: "Termin buchen",
-    secondary: "Stilfinder ausprobieren",
-  },
 };
 
 export type HomeContent = typeof home;
