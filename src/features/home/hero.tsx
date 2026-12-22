@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HairWave, type HairWaveConfig } from "@/components/motion/hair-wave";
 import { Magnetic } from "@/components/motion/magnetic";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -9,6 +10,14 @@ import { getRoute, type Locale } from "@/lib/routes";
 import { HeroScroll } from "./hero-scroll";
 import { INTRO_ID } from "./intro";
 
+/** Lage von Kopf, Gesicht und Hals im Hero-Foto (0 bis 1). */
+const HAIR_WAVE: HairWaveConfig = {
+  head: { x: 0.63, y: 0.33 },
+  face: { x: 0.635, y: 0.42, rx: 0.135, ry: 0.3 },
+  neck: { x: 0.61, y: 0.92, rx: 0.14, ry: 0.2 },
+  focus: { x: 0.64, y: 0.3 },
+};
+
 export function Hero({ locale }: { locale: Locale }) {
   const { hero } = getHome(locale);
 
@@ -17,14 +26,16 @@ export function Hero({ locale }: { locale: Locale }) {
       className="relative overflow-hidden bg-ink text-white"
       image={
         <>
-          <Image
-            src={getImageSrc("hero")}
-            alt={hero.imageAlt}
-            fill
-            preload
-            sizes="(orientation: portrait) 150vh, 100vw"
-            className="animate-slow-zoom object-cover object-[64%_30%]"
-          />
+          <HairWave config={HAIR_WAVE} layerClassName="animate-slow-zoom">
+            <Image
+              src={getImageSrc("hero")}
+              alt={hero.imageAlt}
+              fill
+              preload
+              sizes="(orientation: portrait) 150vh, 100vw"
+              className="animate-slow-zoom object-cover object-[64%_30%]"
+            />
+          </HairWave>
           {/* Dunkelt nur unten ab, damit die Schrift lesbar bleibt. */}
           <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/35 via-40% to-transparent to-75%" />
         </>

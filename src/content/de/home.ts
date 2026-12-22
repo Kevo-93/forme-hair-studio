@@ -17,6 +17,37 @@ export const home = {
     link: "Mehr über uns",
     imageAlt: "Hände mit Schere und Kamm schneiden einem Mann das kurze Haar",
   },
+  services: {
+    title: "Leistungen",
+    lead: "Für Frauen und Männer, vom präzisen Schnitt bis zur großen Verwandlung.",
+    priceFrom: "ab",
+    duration: "Min.",
+    demoNote: "Alle Preise und Dauern sind Beispielwerte dieses Demo-Projekts.",
+    link: "Alle Leistungen",
+  },
+  transformation: {
+    title: "Vorher. Nachher.",
+    text: "Von Naturbraun zu leuchtendem Rosé. Zieh den Regler und sieh, was Farbe verändert.",
+    before: "Vorher",
+    after: "Nachher",
+    sliderLabel: "Vergleich Vorher und Nachher",
+    demoNote:
+      "Demo: Das Vorher-Bild ist eine digital umgefärbte Version desselben Fotos.",
+    beforeAlt: "Frau mit wehendem, naturbraunem Haar vor dunklem Hintergrund",
+    afterAlt: "Dieselbe Frau mit wehendem, rosa gefärbtem Haar",
+  },
+  work: {
+    title: "Arbeiten",
+    lead: "Schnitte, Farben und Verwandlungen aus unserem Studio.",
+    link: "Alle Arbeiten ansehen",
+    categories: {
+      women: "Damen",
+      men: "Herren",
+      color: "Farbe",
+      cut: "Schnitt",
+      styling: "Styling",
+    },
+  },
 };
 
 export type HomeContent = typeof home;

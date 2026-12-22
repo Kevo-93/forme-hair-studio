@@ -17,7 +17,7 @@ Danach http://localhost:3000 öffnen. Alle Bausteine zeigt `/designsystem`.
 | Befehl | Zweck |
 |---|---|
 | `npm run dev` | Entwicklung mit automatischem Neuladen |
-| `npm run images` | Fotos von Pexels nach `public/images` laden |
+| `npm run images` | Fotos von Pexels laden und das Vorher-Bild erzeugen |
 | `npm run check` | TypeScript, Linter und Build in einem Durchgang |
 | `npm run build` und `npm start` | Fertige Version bauen und starten |
 

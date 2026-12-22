@@ -10,5 +10,70 @@
     "pexelsId": 7697280,
     "photographer": "RDNE Stock project",
     "page": "https://www.pexels.com/photo/person-cutting-a-man-s-hair-using-scissors-7697280/"
+  },
+  "service-womens": {
+    "file": "leistung-damenschnitt.jpg",
+    "pexelsId": 10483489,
+    "page": "https://www.pexels.com/photo/10483489/"
+  },
+  "service-mens": {
+    "file": "leistung-herrenschnitt.jpg",
+    "pexelsId": 7460149,
+    "page": "https://www.pexels.com/photo/7460149/"
+  },
+  "service-color": {
+    "file": "leistung-farbe.jpg",
+    "pexelsId": 7752412,
+    "page": "https://www.pexels.com/photo/7752412/"
+  },
+  "service-balayage": {
+    "file": "leistung-balayage.jpg",
+    "pexelsId": 6391646,
+    "page": "https://www.pexels.com/photo/6391646/"
+  },
+  "service-styling": {
+    "file": "leistung-styling.jpg",
+    "pexelsId": 38892560,
+    "page": "https://www.pexels.com/photo/38892560/"
+  },
+  "service-occasion": {
+    "file": "leistung-anlass.jpg",
+    "pexelsId": 2504927,
+    "page": "https://www.pexels.com/photo/2504927/"
+  },
+  "transformation-after": {
+    "file": "verwandlung-nachher.jpg",
+    "pexelsId": 4065241,
+    "page": "https://www.pexels.com/photo/4065241/"
+  },
+  "work-bob": {
+    "file": "arbeit-bob.jpg",
+    "pexelsId": 8485336,
+    "page": "https://www.pexels.com/photo/8485336/"
+  },
+  "work-crop": {
+    "file": "arbeit-crop.jpg",
+    "pexelsId": 40186720,
+    "page": "https://www.pexels.com/photo/40186720/"
+  },
+  "work-waves": {
+    "file": "arbeit-wellen.jpg",
+    "pexelsId": 17328861,
+    "page": "https://www.pexels.com/photo/17328861/"
+  },
+  "work-foil": {
+    "file": "arbeit-straehnen.jpg",
+    "pexelsId": 7384654,
+    "page": "https://www.pexels.com/photo/7384654/"
+  },
+  "work-curls": {
+    "file": "arbeit-locken.jpg",
+    "pexelsId": 2331545,
+    "page": "https://www.pexels.com/photo/2331545/"
+  },
+  "transformation-before": {
+    "file": "verwandlung-vorher.jpg",
+    "derivedFrom": "transformation-after",
+    "note": "Digital verändert: rosa Haar zu Naturbraun"
   }
 }
