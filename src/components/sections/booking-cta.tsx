@@ -4,18 +4,24 @@ import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { getHome } from "@/content";
+import { getCommon } from "@/content";
 import { getRoute, type Locale } from "@/lib/routes";
 
-/** Letzter Abschnitt vor dem Footer: eine einzige, klare Aufforderung. */
+/**
+ * Letzter Abschnitt vor dem Footer: eine einzige, klare Aufforderung.
+ * Wird von mehreren Seiten genutzt.
+ */
 export function BookingCta({ locale }: { locale: Locale }) {
-  const { cta } = getHome(locale);
+  const { cta } = getCommon(locale);
 
   return (
     <section className="overflow-hidden py-section">
       <Container className="grid-editorial gap-y-10">
         <TextReveal className="col-span-4 lg:col-span-10">
-          <Heading size="hero">{cta.title}</Heading>
+          {/* Mehr Zeilenabstand: Großbuchstaben mit Umlaut brauchen Platz. */}
+          <Heading size="hero" className="leading-[1.1]">
+            {cta.title}
+          </Heading>
         </TextReveal>
 
         <Reveal className="col-span-4 lg:col-span-5 lg:col-start-8">

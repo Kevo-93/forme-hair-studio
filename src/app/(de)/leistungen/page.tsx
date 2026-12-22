@@ -1,13 +1,14 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { ServicesPage } from "@/features/services/services-page";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
   locale: "de",
   route: "services",
-  title: "Leistungen",
-  description: "Schnitt, Farbe, Balayage und Styling für Frauen und Männer bei FORMÉ.",
+  title: "Leistungen und Preise",
+  description:
+    "Damen, Herren, Farbe und Styling bei FORMÉ: alle Leistungen mit Beispielpreisen und Dauer.",
 });
 
-export default function ServicesPage() {
-  return <PagePlaceholder title="Leistungen" note="Diese Seite entsteht in Phase 4." />;
+export default function ServicesRoute() {
+  return <ServicesPage locale="de" />;
 }

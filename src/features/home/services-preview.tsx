@@ -3,7 +3,7 @@ import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { getHome, getServices } from "@/content";
+import { getFeaturedServices, getHome } from "@/content";
 import { getImageSrc } from "@/content/images";
 import { formatPrice } from "@/lib/format";
 import { getRoute, type Locale } from "@/lib/routes";
@@ -14,15 +14,15 @@ export function ServicesPreview({ locale }: { locale: Locale }) {
   const servicesHref = getRoute(locale, "services");
 
   // Alles, was der Browser braucht, wird hier fertig aufbereitet.
-  const rows: ServiceRow[] = getServices(locale).map((service) => ({
+  const rows: ServiceRow[] = getFeaturedServices(locale).map((service) => ({
     id: service.id,
     name: service.name,
     summary: service.summary,
     price: `${text.priceFrom} ${formatPrice(locale, service.priceFrom)}`,
     duration: `${service.durationMinutes} ${text.duration}`,
     href: `${servicesHref}#${service.id}`,
-    imageSrc: getImageSrc(service.image),
-    imageAlt: service.imageAlt,
+    imageSrc: getImageSrc(service.feature.image),
+    imageAlt: service.feature.imageAlt,
   }));
 
   return (
