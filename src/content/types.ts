@@ -26,3 +26,15 @@ export type WorkItem = {
   image: ImageKey;
   imageAlt: string;
 };
+
+/** Eine fiktive Stylistin oder ein fiktiver Stylist. Auch für die Buchung. */
+export type Stylist = {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  /** Leistungsbereiche, die diese Person anbietet. */
+  categories: ServiceCategory[];
+  image: ImageKey;
+  imageAlt: string;
+};
