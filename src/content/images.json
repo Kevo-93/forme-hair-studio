@@ -75,5 +75,20 @@
     "file": "verwandlung-vorher.jpg",
     "derivedFrom": "transformation-after",
     "note": "Digital verändert: rosa Haar zu Naturbraun"
+  },
+  "team-mira": {
+    "file": "team-mira.jpg",
+    "pexelsId": 8834025,
+    "page": "https://www.pexels.com/photo/8834025/"
+  },
+  "team-lena": {
+    "file": "team-lena.jpg",
+    "pexelsId": 3992860,
+    "page": "https://www.pexels.com/photo/3992860/"
+  },
+  "team-jamal": {
+    "file": "team-jamal.jpg",
+    "pexelsId": 7697211,
+    "page": "https://www.pexels.com/photo/7697211/"
   }
 }
