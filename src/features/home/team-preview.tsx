@@ -13,7 +13,13 @@ import { getRoute, type Locale } from "@/lib/routes";
 /** Versetzte Spalten statt einer gleichmäßigen Kartenreihe. */
 const OFFSETS = ["", "lg:mt-32", "lg:mt-14"];
 
-export function TeamPreview({ locale }: { locale: Locale }) {
+type TeamPreviewProps = {
+  locale: Locale;
+  /** Auf "Über uns" selbst ergibt der Link dorthin keinen Sinn. */
+  showLink?: boolean;
+};
+
+export function TeamPreview({ locale, showLink = true }: TeamPreviewProps) {
   const { team: text } = getHome(locale);
   const team = getTeam(locale);
 
@@ -53,9 +59,11 @@ export function TeamPreview({ locale }: { locale: Locale }) {
 
         <div className="mt-16 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">{text.demoNote}</p>
-          <ButtonLink href={getRoute(locale, "about")} variant="text">
-            {text.link}
-          </ButtonLink>
+          {showLink && (
+            <ButtonLink href={getRoute(locale, "about")} variant="text">
+              {text.link}
+            </ButtonLink>
+          )}
         </div>
       </Container>
     </section>

@@ -1,5 +1,7 @@
 import type { Locale } from "@/lib/routes";
+import { about as aboutDe, type AboutContent } from "./de/about";
 import { common as commonDe, type CommonContent } from "./de/common";
+import { contact as contactDe, type ContactContent } from "./de/contact";
 import { home as homeDe, type HomeContent } from "./de/home";
 import { services as servicesDe } from "./de/services";
 import {
@@ -8,18 +10,17 @@ import {
 } from "./de/services-page";
 import { team as teamDe } from "./de/team";
 import { work as workDe } from "./de/work";
-import type {
-  FeaturedService,
-  Service,
-  Stylist,
-  WorkItem,
-} from "./types";
+import { workPage as workPageDe, type WorkPageContent } from "./de/work-page";
+import type { FeaturedService, Service, Stylist, WorkItem } from "./types";
 
 const COMMON: Record<Locale, CommonContent> = { de: commonDe };
 const HOME: Record<Locale, HomeContent> = { de: homeDe };
 const SERVICES: Record<Locale, Service[]> = { de: servicesDe };
 const WORK: Record<Locale, WorkItem[]> = { de: workDe };
 const TEAM: Record<Locale, Stylist[]> = { de: teamDe };
+const WORK_PAGE: Record<Locale, WorkPageContent> = { de: workPageDe };
+const ABOUT: Record<Locale, AboutContent> = { de: aboutDe };
+const CONTACT: Record<Locale, ContactContent> = { de: contactDe };
 const SERVICES_PAGE: Record<Locale, ServicesPageContent> = {
   de: servicesPageDe,
 };
@@ -47,10 +48,27 @@ export function getWork(locale: Locale) {
   return WORK[locale];
 }
 
+/** Auswahl für die Startseite. */
+export function getFeaturedWork(locale: Locale) {
+  return WORK[locale].filter((item) => item.featured);
+}
+
+export function getWorkPage(locale: Locale) {
+  return WORK_PAGE[locale];
+}
+
 export function getTeam(locale: Locale) {
   return TEAM[locale];
 }
 
 export function getServicesPage(locale: Locale) {
   return SERVICES_PAGE[locale];
+}
+
+export function getAbout(locale: Locale) {
+  return ABOUT[locale];
+}
+
+export function getContact(locale: Locale) {
+  return CONTACT[locale];
 }

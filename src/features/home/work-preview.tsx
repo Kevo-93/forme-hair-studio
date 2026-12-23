@@ -5,14 +5,14 @@ import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { getHome, getWork } from "@/content";
+import { getCommon, getFeaturedWork, getHome } from "@/content";
 import { getImageSrc } from "@/content/images";
 import { cn } from "@/lib/cn";
 import { getRoute, type Locale } from "@/lib/routes";
 
 /**
  * Feste Plätze im Raster, damit die Anordnung bewusst unregelmäßig wirkt.
- * Reihenfolge entspricht src/content/de/work.ts.
+ * Reihenfolge entspricht den "featured"-Einträgen in src/content/de/work.ts.
  */
 const LAYOUT = [
   { cell: "col-span-4 lg:col-span-5", ratio: "aspect-4/5", sizes: "(width >= 64rem) 40vw, 100vw", focus: "object-[62%_50%]" },
@@ -24,7 +24,8 @@ const LAYOUT = [
 
 export function WorkPreview({ locale }: { locale: Locale }) {
   const { work: text } = getHome(locale);
-  const items = getWork(locale);
+  const items = getFeaturedWork(locale);
+  const { workCategories } = getCommon(locale);
   const workHref = getRoute(locale, "work");
 
   return (
@@ -60,7 +61,7 @@ export function WorkPreview({ locale }: { locale: Locale }) {
                   <p className="mt-4 flex items-baseline justify-between gap-4">
                     <span className="font-display text-xl">{item.title}</span>
                     <span className="text-sm text-ink/70">
-                      {text.categories[item.category]}
+                      {workCategories[item.category]}
                     </span>
                   </p>
                 </Link>
