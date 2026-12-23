@@ -40,13 +40,6 @@ export const home = {
     title: "Arbeiten",
     lead: "Schnitte, Farben und Verwandlungen aus unserem Studio.",
     link: "Alle Arbeiten ansehen",
-    categories: {
-      women: "Damen",
-      men: "Herren",
-      color: "Farbe",
-      cut: "Schnitt",
-      styling: "Styling",
-    },
   },
   team: {
     title: "Das Team",

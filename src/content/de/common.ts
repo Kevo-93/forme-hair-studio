@@ -1,3 +1,5 @@
+import type { WorkCategory } from "../types";
+
 /** Texte, die auf jeder Seite vorkommen. */
 export const common = {
   nav: {
@@ -19,6 +21,14 @@ export const common = {
     menuLabel: "Menü",
     skipLink: "Zum Inhalt springen",
   },
+  /** Kategorien der Arbeiten, auf Startseite und Galerie gleich benannt. */
+  workCategories: {
+    women: "Damen",
+    men: "Herren",
+    color: "Farbe",
+    cut: "Schnitt",
+    styling: "Styling",
+  } satisfies Record<WorkCategory, string>,
   cta: {
     title: "Bereit für deinen nächsten Look?",
     text: "Wähle Leistung, Stylist und Termin in wenigen Schritten. Unsicher, was zu dir passt? Der Stilfinder hilft.",

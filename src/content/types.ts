@@ -34,6 +34,8 @@ export type WorkItem = {
   category: WorkCategory;
   image: ImageKey;
   imageAlt: string;
+  /** Erscheint auch auf der Startseite. */
+  featured?: boolean;
 };
 
 /** Eine fiktive Stylistin oder ein fiktiver Stylist. Auch für die Buchung. */

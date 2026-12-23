@@ -90,5 +90,40 @@
     "file": "team-jamal.jpg",
     "pexelsId": 7697211,
     "page": "https://www.pexels.com/photo/7697211/"
+  },
+  "work-platinum": {
+    "file": "arbeit-platin-undercut.jpg",
+    "pexelsId": 531057,
+    "page": "https://www.pexels.com/photo/531057/"
+  },
+  "work-short": {
+    "file": "arbeit-kurzhaar.jpg",
+    "pexelsId": 38202501,
+    "page": "https://www.pexels.com/photo/38202501/"
+  },
+  "work-copper": {
+    "file": "arbeit-kupfer.jpg",
+    "pexelsId": 13871558,
+    "page": "https://www.pexels.com/photo/13871558/"
+  },
+  "work-halfup": {
+    "file": "arbeit-halboffen.jpg",
+    "pexelsId": 3356151,
+    "page": "https://www.pexels.com/photo/3356151/"
+  },
+  "work-beard": {
+    "file": "arbeit-bart.jpg",
+    "pexelsId": 5825050,
+    "page": "https://www.pexels.com/photo/5825050/"
+  },
+  "about-salon": {
+    "file": "ueber-uns-salon.jpg",
+    "pexelsId": 7195807,
+    "page": "https://www.pexels.com/photo/7195807/"
+  },
+  "about-detail": {
+    "file": "ueber-uns-detail.jpg",
+    "pexelsId": 10775084,
+    "page": "https://www.pexels.com/photo/10775084/"
   }
 }

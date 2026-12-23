@@ -1,13 +1,14 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { WorkPage } from "@/features/work/work-page";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
   locale: "de",
   route: "work",
   title: "Arbeiten",
-  description: "Haarschnitte, Farben und Verwandlungen aus dem FORMÉ Hair Studio.",
+  description:
+    "Galerie mit Haarschnitten, Farben und Stylings von FORMÉ, filterbar nach Damen, Herren, Farbe, Schnitt und Styling.",
 });
 
-export default function WorkPage() {
-  return <PagePlaceholder title="Arbeiten" note="Diese Seite entsteht in Phase 4." />;
+export default function WorkRoute() {
+  return <WorkPage locale="de" />;
 }
