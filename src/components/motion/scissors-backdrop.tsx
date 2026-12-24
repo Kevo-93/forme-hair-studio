@@ -7,12 +7,12 @@ import { MEDIA } from "@/lib/motion";
 
 /**
  * Lage, Größe und Grunddrehung jeder Schere.
- * Mobil ragen sie vom Rand herein, damit der Text lesbar bleibt.
+ * Mobil kleiner und halb transparent, weil dort jede Schere über Text liegt.
  */
 const SCISSORS = [
-  { place: "left-[52%] top-[2%] w-[min(34rem,78vw)] lg:left-[68%]", turn: -28, spin: -540 },
-  { place: "-left-[30%] top-[34%] w-[min(28rem,70vw)] lg:-left-[6%]", turn: 152, spin: 720 },
-  { place: "left-[58%] top-[68%] w-[min(26rem,66vw)] lg:left-[64%]", turn: 18, spin: -360 },
+  { place: "left-[60%] top-[2%] w-[58vw] lg:left-[68%] lg:w-[min(34rem,40vw)]", turn: -28, spin: -540 },
+  { place: "-left-[24%] top-[34%] w-[52vw] lg:-left-[6%] lg:w-[min(28rem,34vw)]", turn: 152, spin: 720 },
+  { place: "left-[62%] top-[68%] w-[52vw] lg:left-[64%] lg:w-[min(26rem,32vw)]", turn: 18, spin: -360 },
 ] as const;
 
 const OPEN_ANGLE = 16;
@@ -92,7 +92,10 @@ export function ScissorsBackdrop({ className }: { className?: string }) {
     <div
       ref={root}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
+      className={cn(
+        "pointer-events-none absolute inset-0 overflow-hidden max-lg:opacity-55",
+        className,
+      )}
     >
       {SCISSORS.map(({ place, turn }, index) => (
         <div key={index} className={cn("absolute", place)}>

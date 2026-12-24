@@ -13,6 +13,8 @@ export type HairWaveConfig = {
   /** Bereiche, die sich nicht bewegen dürfen. */
   face: Ellipse;
   neck: Ellipse;
+  /** Oberkopf mit Scheitel: Dort liegt das Haar fest an. */
+  crown: Ellipse;
   /** Gleicher Wert wie object-position des Fotos, 0 bis 1. */
   focus: { x: number; y: number };
 };
@@ -65,6 +67,7 @@ export function HairWave({ config, children, layerClassName }: HairWaveProps) {
       head: uniform("uHead"),
       face: uniform("uFace"),
       neck: uniform("uNeck"),
+      crown: uniform("uCrown"),
       reach: uniform("uReach"),
       amplitude: uniform("uAmplitude"),
     };
@@ -73,6 +76,7 @@ export function HairWave({ config, children, layerClassName }: HairWaveProps) {
     gl.uniform2f(u.head, config.head.x, config.head.y);
     gl.uniform4f(u.face, config.face.x, config.face.y, config.face.rx, config.face.ry);
     gl.uniform4f(u.neck, config.neck.x, config.neck.y, config.neck.rx, config.neck.ry);
+    gl.uniform4f(u.crown, config.crown.x, config.crown.y, config.crown.rx, config.crown.ry);
 
     // Ein Rechteck aus zwei Dreiecken, das die ganze Leinwand füllt.
     const buffer = gl.createBuffer();
@@ -110,11 +114,11 @@ export function HairWave({ config, children, layerClassName }: HairWaveProps) {
       );
       gl.uniform1f(u.height, height);
 
-      // Hochformat (Handy) zeigt fast nur kopfnahes Haar. Dort soll es
-      // schon dicht am Kopf schwingen, und etwas kräftiger.
+      // Hochformat (Handy) zeigt vor allem das Haar seitlich am Gesicht.
+      // Dort soll es früher und etwas kräftiger schwingen.
       const portrait = width < height;
-      gl.uniform2f(u.reach, portrait ? 0.04 : 0.12, portrait ? 0.28 : 0.55);
-      gl.uniform1f(u.amplitude, portrait ? 1.8 : 1);
+      gl.uniform2f(u.reach, portrait ? 0.08 : 0.12, portrait ? 0.4 : 0.55);
+      gl.uniform1f(u.amplitude, portrait ? 1.6 : 1);
     }
 
     function render(now: number) {

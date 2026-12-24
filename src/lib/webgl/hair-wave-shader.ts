@@ -22,6 +22,7 @@ uniform float uStrength; // 0 = Standbild, 1 = volle Bewegung
 uniform vec2 uHead;      // Kopfmitte im Bild (0 bis 1)
 uniform vec4 uFace;      // Gesicht als Ellipse: Mitte x, y, Radius x, y
 uniform vec4 uNeck;      // Hals und Schultern als Ellipse
+uniform vec4 uCrown;     // Oberkopf mit Scheitel als Ellipse
 uniform vec2 uReach;     // Ab welchem Kopfabstand das Haar schwingt (Start, voll)
 uniform float uAmplitude; // Stärke der Wellen
 
@@ -40,10 +41,13 @@ void main() {
   float distance = length(fromHead * vec2(1.5, 1.0));
   float reach = smoothstep(uReach.x, uReach.y, distance);
 
-  // Gesicht und Hals bleiben ruhig, mit weichem Übergang.
+  // Gesicht, Hals und Scheitel bleiben ruhig, mit weichem Übergang.
   float still = max(
-    1.0 - smoothstep(0.7, 1.25, ellipse(uv, uFace)),
-    1.0 - smoothstep(0.7, 1.25, ellipse(uv, uNeck))
+    max(
+      1.0 - smoothstep(0.7, 1.25, ellipse(uv, uFace)),
+      1.0 - smoothstep(0.7, 1.25, ellipse(uv, uNeck))
+    ),
+    1.0 - smoothstep(0.6, 1.4, ellipse(uv, uCrown))
   );
   float weight = reach * (1.0 - still) * uStrength;
 
