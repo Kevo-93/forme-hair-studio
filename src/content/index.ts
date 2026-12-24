@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/routes";
 import { about as aboutDe, type AboutContent } from "./de/about";
+import { booking as bookingDe, type BookingContent } from "./de/booking";
 import { common as commonDe, type CommonContent } from "./de/common";
 import { contact as contactDe, type ContactContent } from "./de/contact";
 import { home as homeDe, type HomeContent } from "./de/home";
@@ -21,6 +22,7 @@ const TEAM: Record<Locale, Stylist[]> = { de: teamDe };
 const WORK_PAGE: Record<Locale, WorkPageContent> = { de: workPageDe };
 const ABOUT: Record<Locale, AboutContent> = { de: aboutDe };
 const CONTACT: Record<Locale, ContactContent> = { de: contactDe };
+const BOOKING: Record<Locale, BookingContent> = { de: bookingDe };
 const SERVICES_PAGE: Record<Locale, ServicesPageContent> = {
   de: servicesPageDe,
 };
@@ -71,4 +73,8 @@ export function getAbout(locale: Locale) {
 
 export function getContact(locale: Locale) {
   return CONTACT[locale];
+}
+
+export function getBooking(locale: Locale) {
+  return BOOKING[locale];
 }
