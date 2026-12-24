@@ -10,3 +10,12 @@ export function formatPrice(locale: Locale, euros: number) {
     maximumFractionDigits: 0,
   }).format(euros);
 }
+
+/** Datum für die Buchung, z. B. "Di., 29. Dez." oder ausführlich. */
+export function formatDay(locale: Locale, date: Date, style: "short" | "long" = "short") {
+  return new Intl.DateTimeFormat(LOCALE_TAG[locale], {
+    weekday: style,
+    day: "numeric",
+    month: style,
+  }).format(date);
+}

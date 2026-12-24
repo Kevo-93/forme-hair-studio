@@ -8,6 +8,10 @@
   --color-ink: #303030;
   --color-mist: #f3f3f3;
   --color-cut: #c62828;
+  /* Nur für die Scheren auf der Leistungsseite. */
+  --color-gold-light: #e2c77d;
+  --color-gold: #b8913a;
+  --color-gold-dark: #8a6a24;
 
   --font-display: var(--font-bodoni);
   --font-sans: var(--font-instrument);
@@ -41,6 +45,7 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    color-scheme: only light;
   }
 
   body {

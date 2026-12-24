@@ -6,7 +6,12 @@ import "../globals.css";
 
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
 
-export const viewport: Viewport = { themeColor: "#303030" };
+export const viewport: Viewport = {
+  themeColor: "#303030",
+  // Die Seite ist nur hell gestaltet. "only light" bittet Browser,
+  // sie im Dunkelmodus nicht zwangsweise umzufärben.
+  colorScheme: "only light",
+};
 
 export default function GermanLayout({ children }: { children: ReactNode }) {
   return <SiteShell locale="de">{children}</SiteShell>;

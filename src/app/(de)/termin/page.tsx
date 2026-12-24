@@ -1,13 +1,14 @@
-import { PagePlaceholder } from "@/components/layout/page-placeholder";
+import { BookingPage } from "@/features/booking/booking-page";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata({
   locale: "de",
   route: "booking",
-  title: "Termin",
-  description: "Demo der Terminbuchung bei FORMÉ. Es werden keine echten Termine vergeben.",
+  title: "Termin buchen",
+  description:
+    "Demo der Terminbuchung bei FORMÉ: Leistung, Stylist und Uhrzeit wählen. Es werden keine echten Termine vergeben.",
 });
 
-export default function BookingPage() {
-  return <PagePlaceholder title="Termin" note="Diese Seite entsteht in Phase 4." />;
+export default function BookingRoute() {
+  return <BookingPage locale="de" />;
 }

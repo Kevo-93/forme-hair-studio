@@ -22,6 +22,9 @@ uniform float uStrength; // 0 = Standbild, 1 = volle Bewegung
 uniform vec2 uHead;      // Kopfmitte im Bild (0 bis 1)
 uniform vec4 uFace;      // Gesicht als Ellipse: Mitte x, y, Radius x, y
 uniform vec4 uNeck;      // Hals und Schultern als Ellipse
+uniform vec4 uCrown;     // Oberkopf mit Scheitel als Ellipse
+uniform vec2 uReach;     // Ab welchem Kopfabstand das Haar schwingt (Start, voll)
+uniform float uAmplitude; // Stärke der Wellen
 
 float ellipse(vec2 uv, vec4 e) {
   vec2 d = (uv - e.xy) / e.zw;
@@ -36,12 +39,15 @@ void main() {
   // Je weiter vom Kopf entfernt, desto freier schwingt das Haar.
   vec2 fromHead = uv - uHead;
   float distance = length(fromHead * vec2(1.5, 1.0));
-  float reach = smoothstep(0.12, 0.55, distance);
+  float reach = smoothstep(uReach.x, uReach.y, distance);
 
-  // Gesicht und Hals bleiben ruhig, mit weichem Übergang.
+  // Gesicht, Hals und Scheitel bleiben ruhig, mit weichem Übergang.
   float still = max(
-    1.0 - smoothstep(0.7, 1.25, ellipse(uv, uFace)),
-    1.0 - smoothstep(0.7, 1.25, ellipse(uv, uNeck))
+    max(
+      1.0 - smoothstep(0.7, 1.25, ellipse(uv, uFace)),
+      1.0 - smoothstep(0.7, 1.25, ellipse(uv, uNeck))
+    ),
+    1.0 - smoothstep(0.6, 1.4, ellipse(uv, uCrown))
   );
   float weight = reach * (1.0 - still) * uStrength;
 
@@ -52,7 +58,7 @@ void main() {
   float wave = sin(phase) + 0.45 * sin(phase * 2.3 + uTime * 0.7);
   float sway = sin(uTime * 0.5 + uv.y * 3.0) * 0.6;
 
-  vec2 offset = across * (wave * 0.0045 + sway * 0.004) * weight;
+  vec2 offset = across * (wave * 0.0045 + sway * 0.004) * weight * uAmplitude;
   gl_FragColor = texture2D(uImage, clamp(uv + offset, 0.0, 1.0));
 }
 `;

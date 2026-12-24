@@ -15,6 +15,7 @@ const HAIR_WAVE: HairWaveConfig = {
   head: { x: 0.63, y: 0.33 },
   face: { x: 0.635, y: 0.42, rx: 0.135, ry: 0.3 },
   neck: { x: 0.61, y: 0.92, rx: 0.14, ry: 0.2 },
+  crown: { x: 0.63, y: 0.06, rx: 0.2, ry: 0.15 },
   focus: { x: 0.64, y: 0.3 },
 };
 
