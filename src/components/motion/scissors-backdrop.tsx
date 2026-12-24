@@ -1,42 +1,34 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import { cn } from "@/lib/cn";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { MEDIA } from "@/lib/motion";
 
 /**
- * Lage, Größe, Grunddrehung und Tempo jeder Schere.
- * Mobil nur zwei, an den Rändern, damit sie den Text nicht kreuzen.
+ * Lage, Größe und Grunddrehung jeder Schere.
+ * Mobil ragen sie vom Rand herein, damit der Text lesbar bleibt.
  */
 const SCISSORS = [
-  {
-    place: "left-[58%] top-[3%] w-[min(34rem,60vw)] max-lg:hidden",
-    turn: -28,
-    drift: -180,
-    snips: 7,
-  },
-  {
-    place: "-left-[8%] top-[36%] w-[min(28rem,55vw)] max-lg:-left-[32%]",
-    turn: 152,
-    drift: -320,
-    snips: 5,
-  },
-  {
-    place: "left-[64%] top-[70%] w-[min(24rem,50vw)] max-lg:left-[72%]",
-    turn: 18,
-    drift: -120,
-    snips: 6,
-  },
+  { place: "left-[52%] top-[2%] w-[min(34rem,78vw)] lg:left-[68%]", turn: -28, spin: -540 },
+  { place: "-left-[30%] top-[34%] w-[min(28rem,70vw)] lg:-left-[6%]", turn: 152, spin: 720 },
+  { place: "left-[58%] top-[68%] w-[min(26rem,66vw)] lg:left-[64%]", turn: 18, spin: -360 },
 ] as const;
 
-const OPEN_ANGLE = 15;
+const OPEN_ANGLE = 16;
 
 /**
- * Feine Scheren im Hintergrund. Beim Scrollen schweben sie unterschiedlich
- * schnell nach oben und schneiden dabei auf und zu.
- * Reine Dekoration: für Screenreader unsichtbar, ohne Mausereignisse.
- * Bei "Bewegung reduzieren" stehen sie still.
+ * Goldene Scheren im Hintergrund. Erreicht man eine Schere beim Scrollen,
+ * wird sie von oben hereingeworfen: Sie wirbelt, schneidet in der Luft und
+ * bremst ab. Danach schwebt sie sanft weiter.
+ *
+ * Vier Ebenen pro Schere, damit sich keine Bewegung in die Quere kommt:
+ * 0. Platzhalter      fester Ort, löst den Wurf aus
+ * 1. [data-scissors]  Wurf und Schweben (GSAP)
+ * 2. innerer Rahmen   feste Grunddrehung (CSS)
+ * 3. [data-blade]     Klingen öffnen und schließen (GSAP)
+ *
+ * Bei "Bewegung reduzieren" liegen die Scheren einfach still da.
  */
 export function ScissorsBackdrop({ className }: { className?: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -44,69 +36,53 @@ export function ScissorsBackdrop({ className }: { className?: string }) {
   useGSAP(
     () => {
       gsap.matchMedia().add(MEDIA.motionOk, () => {
-        gsap.utils
-          .toArray<HTMLElement>("[data-scissors]")
-          .forEach((element, index) => {
-            const { drift, snips } = SCISSORS[index];
-            const upper = element.querySelector("[data-blade=upper]");
-            const lower = element.querySelector("[data-blade=lower]");
-            const trigger = {
-              trigger: root.current,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2,
-            };
+        gsap.utils.toArray<HTMLElement>("[data-scissors]").forEach((element, index) => {
+          const slot = element.parentElement;
+          const { spin } = SCISSORS[index];
+          const blades = {
+            upper: element.querySelector("[data-blade=upper]"),
+            lower: element.querySelector("[data-blade=lower]"),
+          };
+          const snip = (angle: number, duration: number, ease: string) =>
+            gsap
+              .timeline()
+              .to(blades.upper, { rotation: -angle, svgOrigin: "0 0", duration, ease })
+              .to(blades.lower, { rotation: angle, svgOrigin: "0 0", duration, ease }, "<");
 
-            // Schweben: jede Schere in ihrem eigenen Tempo.
-            gsap.fromTo(
-              element,
-              { y: 0, rotation: 0 },
-              {
-                y: drift,
-                rotation: index % 2 ? -12 : 10,
-                ease: "none",
-                scrollTrigger: trigger,
-              },
-            );
-
-            // Schneiden: Klingen öffnen und schließen sich im Takt des Scrollens.
-            const cut = gsap.timeline({ scrollTrigger: trigger });
-            for (let i = 0; i < snips; i += 1) {
-              cut
-                .to(upper, {
-                  rotation: -OPEN_ANGLE,
-                  svgOrigin: "0 0",
-                  duration: 0.6,
-                  ease: "sine.inOut",
-                })
-                .to(
-                  lower,
-                  {
-                    rotation: OPEN_ANGLE,
-                    svgOrigin: "0 0",
-                    duration: 0.6,
-                    ease: "sine.inOut",
-                  },
-                  "<",
-                )
-                .to(upper, {
-                  rotation: 0,
-                  svgOrigin: "0 0",
-                  duration: 0.4,
-                  ease: "power2.in",
-                })
-                .to(
-                  lower,
-                  {
-                    rotation: 0,
-                    svgOrigin: "0 0",
-                    duration: 0.4,
-                    ease: "power2.in",
-                  },
-                  "<",
-                );
-            }
+          // Wartet oberhalb des Bildschirms, bis man die Stelle erreicht.
+          gsap.set(element, {
+            y: () => -(window.innerHeight + element.offsetHeight),
+            rotation: spin,
+            autoAlpha: 0,
           });
+
+          const fly = gsap.timeline({ paused: true });
+          fly
+            .to(element, { autoAlpha: 1, duration: 0.15 }, 0)
+            // Fallen und Wirbeln, am Ende abbremsen wie aufgefangen.
+            .to(element, { y: 0, duration: 1.7, ease: "power3.out" }, 0)
+            .to(element, { rotation: 0, duration: 2, ease: "power2.out" }, 0)
+            .fromTo(
+              element,
+              { x: index % 2 ? -90 : 90 },
+              { x: 0, duration: 1.8, ease: "sine.out" },
+              0,
+            );
+          // Dreimal schnell schneiden, während sie fliegt.
+          for (let i = 0; i < 3; i += 1) {
+            fly.add(snip(OPEN_ANGLE + 8, 0.14, "power2.out"), 0.15 + i * 0.36);
+            fly.add(snip(0, 0.14, "power2.in"), 0.29 + i * 0.36);
+          }
+          fly.call(() => float(element, index, snip));
+
+          // Auslöser ist der unbewegte Platzhalter, nicht die verschobene Schere.
+          ScrollTrigger.create({
+            trigger: slot,
+            start: "top 95%",
+            once: true,
+            onEnter: () => fly.play(),
+          });
+        });
       });
     },
     { scope: root },
@@ -116,15 +92,14 @@ export function ScissorsBackdrop({ className }: { className?: string }) {
     <div
       ref={root}
       aria-hidden="true"
-      className={cn(
-        "pointer-events-none absolute inset-0 overflow-hidden",
-        className,
-      )}
+      className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
     >
       {SCISSORS.map(({ place, turn }, index) => (
-        <div key={index} data-scissors className={cn("absolute", place)}>
-          <div style={{ rotate: `${turn}deg` }}>
-            <ScissorsDrawing />
+        <div key={index} className={cn("absolute", place)}>
+          <div data-scissors>
+            <div style={{ rotate: `${turn}deg` }}>
+              <ScissorsDrawing />
+            </div>
           </div>
         </div>
       ))}
@@ -132,41 +107,67 @@ export function ScissorsBackdrop({ className }: { className?: string }) {
   );
 }
 
-/** Eigene Linienzeichnung: zwei Klingen, die sich um die Schraube drehen. */
+/** Nach der Landung: langsames Schweben und ab und zu ein Schnitt. */
+function float(
+  element: HTMLElement,
+  index: number,
+  snip: (angle: number, duration: number, ease: string) => gsap.core.Timeline,
+) {
+  const period = 3.2 + index * 0.7;
+  gsap.to(element, {
+    y: "+=22",
+    x: index % 2 ? "-=10" : "+=10",
+    rotation: index % 2 ? -5 : 5,
+    duration: period,
+    ease: "sine.inOut",
+    yoyo: true,
+    repeat: -1,
+  });
+  gsap
+    .timeline({ repeat: -1, repeatDelay: 2.4 + index, delay: index * 0.8 })
+    .add(snip(OPEN_ANGLE, 0.5, "sine.inOut"))
+    .add(snip(0, 0.35, "power2.in"));
+}
+
+/** Eigene Linienzeichnung in Gold: zwei Klingen um eine rote Schraube. */
 function ScissorsDrawing() {
+  const gradient = `gold-${useId().replace(/:/g, "")}`;
   return (
     <svg
       viewBox="-150 -90 400 180"
-      className="h-auto w-full overflow-visible text-ink/20"
+      className="h-auto w-full overflow-visible"
       fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
+      stroke={`url(#${gradient})`}
+      strokeWidth={2.75}
       strokeLinejoin="round"
+      strokeLinecap="round"
     >
+      <defs>
+        {/* Heller Glanz in der Mitte, dunklere Kanten: wirkt metallisch. */}
+        <linearGradient id={gradient} x1="-150" y1="-90" x2="250" y2="90" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="var(--color-gold-dark)" />
+          <stop offset="0.45" stopColor="var(--color-gold-light)" />
+          <stop offset="1" stopColor="var(--color-gold)" />
+        </linearGradient>
+      </defs>
       <g data-blade="upper">
         <Blade />
       </g>
       <g data-blade="lower" transform="scale(1 -1)">
         <Blade />
       </g>
-      <circle r={5} className="fill-cut" stroke="none" />
+      <circle r={6} className="fill-cut" stroke="none" />
     </svg>
   );
 }
 
 function Blade() {
   return (
-    <g vectorEffect="non-scaling-stroke">
+    <g>
       {/* Klinge: von der Schraube zur Spitze. */}
-      <path
-        d="M-12 3 C40 -6 150 -16 236 -14 C160 0 60 9 4 14 Z"
-        vectorEffect="non-scaling-stroke"
-      />
+      <path d="M-12 3 C40 -6 150 -16 236 -14 C160 0 60 9 4 14 Z" vectorEffect="non-scaling-stroke" />
       {/* Schaft und Griffauge. */}
-      <path
-        d="M-6 12 C-30 20 -52 26 -66 30"
-        vectorEffect="non-scaling-stroke"
-      />
+      <path d="M-6 12 C-30 20 -52 26 -66 30" vectorEffect="non-scaling-stroke" />
       <ellipse
         cx={-100}
         cy={40}

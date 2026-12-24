@@ -65,6 +65,8 @@ export function HairWave({ config, children, layerClassName }: HairWaveProps) {
       head: uniform("uHead"),
       face: uniform("uFace"),
       neck: uniform("uNeck"),
+      reach: uniform("uReach"),
+      amplitude: uniform("uAmplitude"),
     };
 
     gl.useProgram(program);
@@ -107,6 +109,12 @@ export function HairWave({ config, children, layerClassName }: HairWaveProps) {
         drawHeight,
       );
       gl.uniform1f(u.height, height);
+
+      // Hochformat (Handy) zeigt fast nur kopfnahes Haar. Dort soll es
+      // schon dicht am Kopf schwingen, und etwas kräftiger.
+      const portrait = width < height;
+      gl.uniform2f(u.reach, portrait ? 0.04 : 0.12, portrait ? 0.28 : 0.55);
+      gl.uniform1f(u.amplitude, portrait ? 1.8 : 1);
     }
 
     function render(now: number) {
